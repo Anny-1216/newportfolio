@@ -3,12 +3,34 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Chaitanya Paigude — Portfolio</title>
-<meta name="description" content="Chaitanya Paigude's portfolio — Technical Business Analyst and Full Stack Developer. Explore projects, internship impact, skills, and contact details." />
-<meta property="og:title" content="Chaitanya Paigude — Portfolio" />
-<meta property="og:description" content="Gamified portfolio featuring projects, internship highlights, and technical skills." />
+<title>Chaitanya Paigude | Computer Engineer & Full Stack Developer</title>
+<meta name="description" content="Portfolio of Chaitanya Paigude, a Computer Engineering student at SPPU and Developer based in Pune. Explore projects in Python, AI/ML, and process digitization at FPT Industrial." />
+<meta name="keywords" content="Chaitanya Paigude, Computer Engineer, Pune, Full Stack Developer, SPPU, FPT Industrial, Python, AI/ML, Blockchain" />
+<meta name="author" content="Chaitanya Paigude" />
+<meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://chaitanyapaigude.tech" />
+<meta property="og:url" content="https://chaitanyapaigude.tech/" />
+<meta property="og:title" content="Chaitanya Paigude | Computer Engineer & Developer" />
+<meta property="og:description" content="Gamified portfolio featuring full-stack projects, AI/ML implementations, and technical skills." />
+<meta property="og:image" content="https://api.dicebear.com/9.x/personas/svg?seed=ChaitanyaPaigude&backgroundColor=fca5a5" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Chaitanya Paigude",
+  "url": "https://chaitanyapaigude.tech",
+  "jobTitle": "Computer Engineer & Developer",
+  "worksFor": {"@type": "Organization", "name": "FPT Industrial"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN"},
+  "knowsAbout": ["Python", "Machine Learning", "Data Structures", "Blockchain", "High-Performance Computing"]
+}
+</script>
+<script>
+  if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
   :root {
@@ -875,6 +897,13 @@
     .duo-mini-grid { grid-template-columns: 1fr 74px; }
     .duo-mini-qr { width: 74px; height: 74px; }
   }
+
+  .offset-right { margin-left: 80px; }
+  .offset-left { margin-left: -60px; }
+  @media (max-width: 900px) { .offset-right, .offset-left { margin-left: 0; } }
+  .offset-right { margin-left: 80px; }
+  .offset-left { margin-left: -60px; }
+  @media (max-width: 900px) { .offset-right, .offset-left { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -969,7 +998,7 @@
       <div class="connector done-line"></div>
 
       <!-- Node 2: Education -->
-      <div class="lesson-node" style="margin-left: 80px;" onclick="openModal('education')">
+      <div class="lesson-node offset-right" onclick="openModal('education')">
         <div class="tooltip-bubble">
           <div class="tb-title">Education</div>
           <div class="tb-sub">Academic Journey</div>
@@ -977,7 +1006,7 @@
         <div class="node-btn done">🎓</div>
         <div class="node-label">Education</div>
       </div>
-      <div class="connector done-line" style="margin-left:80px;"></div>
+      <div class="connector done-line offset-right"></div>
 
       <!-- Node 3: Internship (active) -->
       <div class="lesson-node" style="margin-left:0px;" onclick="openModal('internship')">
@@ -1015,7 +1044,7 @@
 
     <div class="lesson-path" style="margin-top: 16px;">
       <!-- Node: LetsConnect -->
-      <div class="lesson-node" style="margin-left: -60px;" onclick="openModal('letsconnect')">
+      <div class="lesson-node offset-left" onclick="openModal('letsconnect')">
         <div class="tooltip-bubble">
           <div class="tb-title">LetsConnect</div>
           <div class="tb-sub">Flask · MongoDB · Azure</div>
@@ -1023,10 +1052,10 @@
         <div class="node-btn done">🔗</div>
         <div class="node-label">LetsConnect</div>
       </div>
-      <div class="connector done-line" style="margin-left:-60px;"></div>
+      <div class="connector done-line offset-left"></div>
 
       <!-- Node: SnapVault -->
-      <div class="lesson-node" style="margin-left: 60px;" onclick="openModal('snapvault')">
+      <div class="lesson-node offset-right" onclick="openModal('snapvault')">
         <div class="tooltip-bubble">
           <div class="tb-title">SnapVault</div>
           <div class="tb-sub">PWA · Vercel · Supabase</div>
@@ -1034,7 +1063,7 @@
         <div class="node-btn done">📸</div>
         <div class="node-label">SnapVault</div>
       </div>
-      <div class="connector done-line" style="margin-left:60px;"></div>
+      <div class="connector done-line offset-right"></div>
 
       <!-- Node: DAM System -->
       <div class="lesson-node" onclick="openModal('dam')">
@@ -1048,7 +1077,7 @@
       <div class="connector done-line"></div>
 
       <!-- Node: MEERA (active) -->
-      <div class="lesson-node" style="margin-left:-60px;" onclick="openModal('meera')">
+      <div class="lesson-node offset-left" onclick="openModal('meera')">
         <div class="tooltip-bubble">
           <div class="tb-title">MEERA App</div>
           <div class="tb-sub">Warehouse Teardown Platform</div>
@@ -1572,7 +1601,7 @@ async function syncDuolingoStats(options = {}) {
   }
 
   try {
-    const endpoint = `https://www.duolingo.com/2017-06-30/users?username=${encodeURIComponent(username)}`;
+    const endpoint = `/api/duolingo`;
     const response = await fetch(endpoint);
 
     if (!response.ok) {
@@ -1610,6 +1639,44 @@ async function syncDuolingoStats(options = {}) {
 }
 
 syncDuolingoStats({ auto: true });
+
+const modalBox = document.getElementById('modal-box');
+const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+modalBox.addEventListener('keydown', function(e) {
+  const focusableContent = modalBox.querySelectorAll(focusableElements);
+  if (focusableContent.length === 0) return;
+  const first = focusableContent[0];
+  const last = focusableContent[focusableContent.length - 1];
+  if (e.key === 'Tab') {
+    if (e.shiftKey) {
+      if (document.activeElement === first) { last.focus(); e.preventDefault(); }
+    } else {
+      if (document.activeElement === last) { first.focus(); e.preventDefault(); }
+    }
+  }
+});
 </script>
+
+<div class="modal-overlay" id="welcome-overlay" aria-hidden="true" style="z-index: 9999;">
+  <div class="modal" style="text-align: center;">
+    <div class="modal-icon">🦉</div>
+    <h2>Welcome to the Portfolio!</h2>
+    <p class="modal-sub" style="margin-bottom: 15px;">Before we begin, who is visiting?</p>
+    <input type="text" id="visitor-name-input" placeholder="Enter your name..." style="width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--border); font-family: 'Nunito', sans-serif; font-weight: 700; margin-bottom: 15px; font-size: 1rem;">
+    <button class="btn-primary" id="start-journey-btn">Start Exploring</button>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="welcome-overlay" aria-hidden="true" style="z-index: 9999; backdrop-filter: blur(4px);">
+  <div class="modal" style="text-align: center; border: 2px solid var(--border);">
+    <div class="modal-icon">🦉</div>
+    <h2 style="color: var(--text);">Welcome to the Portfolio!</h2>
+    <p class="modal-sub" style="margin-bottom: 15px; color: var(--text-light);">Before we begin, who is visiting?</p>
+    <input type="text" id="visitor-name-input" placeholder="Enter your name..." style="width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; font-weight: 700; margin-bottom: 15px; font-size: 1rem; outline: none; transition: border-color 0.2s;">
+    <button class="btn-primary" id="start-journey-btn">Start Exploring</button>
+  </div>
+</div>
+
 </body>
 </html>
