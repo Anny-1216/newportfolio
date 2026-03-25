@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chaitanya Paigude — Portfolio</title>
+<meta name="description" content="Chaitanya Paigude's portfolio — Technical Business Analyst and Full Stack Developer. Explore projects, internship impact, skills, and contact details." />
+<meta property="og:title" content="Chaitanya Paigude — Portfolio" />
+<meta property="og:description" content="Gamified portfolio featuring projects, internship highlights, and technical skills." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://chaitanyapaigude.tech" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #58CC02;
+    --green-dark: #45a800;
+    --green-shadow: #3a8f00;
+    --blue: #1CB0F6;
+    --blue-dark: #0e9dd8;
+    --purple: #CE82FF;
+    --purple-dark: #a855f7;
+    --red: #FF4B4B;
+    --orange: #FF9600;
+    --yellow: #FFC800;
+    --bg: #F7F7F7;
+    --card: #FFFFFF;
+    --text: #3C3C3C;
+    --text-light: #777;
+    --border: #E5E5E5;
+    --streak: #FF9600;
+    --nav-bg: #FFFFFF;
+    --hover-bg: #f0f0f0;
+    --active-bg: #e8f8d8;
+    --modal-bg: #FFFFFF;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f3f4f6;
+    --text-light: #9ca3af;
+    --border: #374151;
+    --nav-bg: #111827;
+    --hover-bg: #243041;
+    --active-bg: #27422b;
+    --modal-bg: #1f2937;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  #about-section,
+  #experience-section,
+  #projects-section,
+  #skills-section,
+  #contact-section {
+    scroll-margin-top: 88px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  /* ── TOP NAV ── */
+  .top-nav {
+    background: var(--nav-bg);
+    border-bottom: 2px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--green);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo .owl { font-size: 2rem; }
+  .nav-stats {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cta-btn {
+    text-decoration: none;
+    border: 2px solid var(--border);
+    color: var(--text);
+    background: var(--card);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    line-height: 1;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .cta-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--border);
+  }
+  .theme-toggle {
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+  }
+  .cta-btn.primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--green-shadow);
+  }
+  .cta-btn.primary:hover { background: var(--green-dark); }
+  .cta-btn.section-active {
+    background: var(--active-bg);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .nav-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .nav-stat .icon { font-size: 1.2rem; }
+  .nav-stat.streak .icon { color: var(--streak); }
+  .nav-stat.xp .icon { color: var(--yellow); }
+  .nav-stat.heart .icon { color: var(--red); }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 300px;
+    max-width: 1220px;
+    margin: 0 auto;
+    gap: 0;
+    padding: 0 16px;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* ── LEFT SIDEBAR ── */
+  .sidebar-left {
+    padding: 24px 16px;
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .profile-card {
+    background: var(--card);
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    padding: 26px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    object-fit: cover;
+    border: 4px solid var(--border);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  }
+  .level-badge {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    background: var(--yellow);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 20px;
+    border: 2px solid #fff;
+  }
+  .profile-name {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+  .profile-title {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 2px;
+    font-weight: 700;
+  }
+  .profile-location {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  .xp-bar-wrap {
+    margin-top: 16px;
+    text-align: left;
+  }
+  .xp-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .xp-bar {
+    background: var(--border);
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .xp-fill {
+    background: var(--green);
+    height: 100%;
+    border-radius: 20px;
+    width: 86%;
+    transition: width 1s ease;
+  }
+  .duo-mini {
+    margin-top: 16px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: left;
+  }
+  .duo-mini-head {
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+  .duo-mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 86px;
+    gap: 10px;
+    align-items: center;
+  }
+  .duo-mini-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .duo-mini-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    object-fit: cover;
+  }
+  .duo-mini-name-wrap { min-width: 0; }
+  .duo-mini-name {
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .duo-mini-handle {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .duo-mini-handle:hover { text-decoration: underline; }
+  .duo-mini-qr {
+    width: 86px;
+    height: 86px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    object-fit: cover;
+  }
+
+  .nav-logo .owl { animation: floaty 2.4s ease-in-out infinite; }
+  .unit-owl { font-size: 2.8rem; animation: floaty 2.2s ease-in-out infinite; }
+  .avatar-wrap { animation: bob 2.8s ease-in-out infinite; }
+  .xp-fill { position: relative; overflow: hidden; }
+  .xp-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.35) 45%, transparent 80%);
+    transform: translateX(-120%);
+    animation: shimmer 2.5s linear infinite;
+  }
+  .streak-day.done .day-circle { animation: fireFlicker 1.3s ease-in-out infinite; }
+  .skill-pill { transition: transform 0.15s ease; }
+  .skill-pill:hover { transform: translateY(-2px) scale(1.03); }
+  .duo-mini-qr { animation: popBreath 2s ease-in-out infinite; }
+
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(-1deg); }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+  }
+  @keyframes fireFlicker {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-1px) scale(1.05); }
+  }
+  @keyframes popBreath {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-logo .owl,
+    .unit-owl,
+    .avatar-wrap,
+    .streak-day.done .day-circle,
+    .duo-mini-qr,
+    .xp-fill::after,
+    .skill-pill:hover {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+
+  /* side nav links */
+  .side-nav { margin-top: 8px; }
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+  .side-link:hover { background: var(--hover-bg); }
+  .side-link.active {
+    background: var(--active-bg);
+    color: var(--green);
+  }
+  .side-link .icon { font-size: 1.3rem; width: 28px; }
+
+  /* ── MAIN ── */
+  main { padding: 24px 24px; border-left: 2px solid var(--border); border-right: 2px solid var(--border); }
+
+  .focusable:focus-visible,
+  .side-link:focus-visible,
+  .node-btn:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .modal-close:focus-visible,
+  .cta-btn:focus-visible,
+  .lesson-node:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* section label */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 12px;
+  }
+
+  /* ── UNIT BANNER ── */
+  .unit-banner {
+    background: var(--green);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 0 var(--green-shadow);
+    color: white;
+  }
+  .unit-banner h2 { font-size: 1.1rem; font-weight: 900; }
+  .unit-banner p { font-size: 0.82rem; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+
+  /* ── LESSON PATH ── */
+  .lesson-path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-bottom: 40px;
+  }
+
+  .path-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+  .path-row.offset { margin-left: 64px; }
+  .path-row.offset-neg { margin-left: -64px; }
+
+  .lesson-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .node-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s;
+    outline: none;
+  }
+  .node-btn:active { transform: scale(0.93); }
+
+  .node-btn.done {
+    background: var(--green);
+    box-shadow: 0 5px 0 var(--green-shadow);
+  }
+  .node-btn.done:hover { transform: translateY(-2px); }
+
+  .node-btn.active {
+    background: var(--blue);
+    box-shadow: 0 5px 0 var(--blue-dark);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 5px 0 var(--blue-dark); }
+    50% { box-shadow: 0 5px 0 var(--blue-dark), 0 0 0 10px rgba(28,176,246,0.2); }
+  }
+  .node-btn.locked {
+    background: #e5e5e5;
+    box-shadow: 0 5px 0 #ccc;
+    cursor: not-allowed;
+  }
+
+  .node-label {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-light);
+    text-align: center;
+    max-width: 90px;
+  }
+
+  /* connector dots */
+  .connector {
+    width: 4px;
+    height: 28px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 0 auto 0 auto;
+  }
+  .connector.done-line { background: var(--green); }
+
+  /* tooltip bubble */
+  .lesson-node:hover .tooltip-bubble {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+  .tooltip-bubble {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    background: var(--text);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 10;
+    min-width: 140px;
+    text-align: center;
+  }
+  .tooltip-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--text);
+  }
+  .tooltip-bubble .tb-title { font-size: 0.85rem; margin-bottom: 3px; }
+  .tooltip-bubble .tb-sub { font-weight: 600; opacity: 0.75; font-size: 0.72rem; }
+
+  /* START HERE badge */
+  .start-badge {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    animation: bounce 1.2s infinite;
+    display: inline-block;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ── RIGHT SIDEBAR ── */
+  .sidebar-right {
+    padding: 24px 16px;
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .streak-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .streak-card h3 {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+
+  .streak-days {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .streak-day {
+    flex: 1;
+    text-align: center;
+  }
+  .streak-day .day-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 5px;
+  }
+  .streak-day .day-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--border);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .streak-day.done .day-circle {
+    background: var(--streak);
+    box-shadow: 0 3px 0 #d97706;
+  }
+  .streak-day.today .day-circle {
+    border: 3px solid var(--streak);
+    background: #fff;
+  }
+
+  /* leaderboard */
+  .leaderboard-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .leaderboard-card h3 {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+  .lb-row.me {
+    background: var(--active-bg);
+    border: 2px solid var(--green);
+    color: #1f2937;
+  }
+  .lb-row.me .lb-rank,
+  .lb-row.me .lb-name,
+  .lb-row.me .lb-xp {
+    color: #1f2937;
+  }
+  .me-tag {
+    color: var(--green);
+    font-size: 0.7rem;
+  }
+  .lb-rank { width: 20px; color: var(--text-light); font-size: 0.8rem; }
+  .lb-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #fff; font-weight: 900; flex-shrink: 0;
+  }
+  .lb-name { flex: 1; }
+  .lb-xp { color: var(--text-light); font-size: 0.8rem; }
+
+  /* skills card */
+  .skills-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .skills-card h3 {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 14px;
+    margin-bottom: 22px;
+  }
+  .info-card h3 {
+    font-size: 0.98rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .info-card p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .info-card ul {
+    margin-left: 20px;
+    line-height: 1.85;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .target-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 11px;
+    font-weight: 900;
+    color: var(--text);
+    background: var(--card);
+    font-size: 0.88rem;
+  }
+  .btn-secondary:hover { background: var(--hover-bg); }
+  .skill-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin: 4px 3px;
+    border: 2px solid;
+  }
+  .pill-green { background: #e8f8d8; color: var(--green-dark); border-color: var(--green); }
+  .pill-blue { background: #e0f5ff; color: var(--blue-dark); border-color: var(--blue); }
+  .pill-purple { background: #f3e8ff; color: var(--purple-dark); border-color: var(--purple); }
+  .pill-orange { background: #fff3e0; color: #c05500; border-color: var(--orange); }
+
+  /* modal overlay */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--modal-bg);
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 440px;
+    width: 90%;
+    position: relative;
+    animation: popIn 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none; border: none;
+    font-size: 1.4rem; cursor: pointer; color: var(--text-light);
+  }
+  .modal-icon { font-size: 3rem; text-align: center; margin-bottom: 12px; }
+  .modal h2 { font-size: 1.3rem; font-weight: 900; text-align: center; margin-bottom: 6px; }
+  .modal .modal-sub { text-align: center; color: var(--text-light); font-size: 0.88rem; font-weight: 700; margin-bottom: 20px; }
+  .modal-body { font-size: 0.92rem; font-weight: 600; line-height: 1.6; color: var(--text); }
+  .modal-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin: 3px 2px;
+  }
+  .mt-green { background: #e8f8d8; color: var(--green-dark); }
+  .mt-blue { background: #e0f5ff; color: var(--blue-dark); }
+  .mt-purple { background: #f3e8ff; color: var(--purple-dark); }
+  .btn-primary {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--green-shadow);
+    transition: transform 0.1s;
+  }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-shadow); }
+
+  /* celebration */
+  .confetti-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 300;
+    overflow: hidden;
+    display: none;
+  }
+  .confetti-wrap.show { display: block; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: fall 1.5s ease-in forwards;
+  }
+  @keyframes fall {
+    0% { top: -20px; opacity: 1; transform: rotate(0deg); }
+    100% { top: 110vh; opacity: 0; transform: rotate(720deg); }
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .top-nav {
+      height: auto;
+      padding: 12px 16px;
+      align-items: flex-start;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .nav-right { width: 100%; justify-content: flex-start; }
+    .nav-stats { gap: 12px; flex-wrap: wrap; }
+    .sidebar-left, .sidebar-right {
+      position: static;
+      top: auto;
+      padding: 16px 4px;
+    }
+    main {
+      border-left: none;
+      border-right: none;
+      padding: 18px 8px;
+    }
+    .profile-card,
+    .streak-card,
+    .leaderboard-card,
+    .skills-card,
+    .unit-banner,
+    .info-card {
+      border-radius: 16px;
+    }
+    .modal-actions { grid-template-columns: 1fr; }
+    .lesson-node { margin-left: 0 !important; }
+    .connector { margin-left: 0 !important; }
+    .duo-mini-grid { grid-template-columns: 1fr 74px; }
+    .duo-mini-qr { width: 74px; height: 74px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-logo">
+    <span class="owl">🦉</span>
+    <span>chaitanya.dev</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-stats" aria-label="Profile stats">
+      <div class="nav-stat streak"><span class="icon">🔥</span> <span id="duo-streak-nav">22 day streak</span></div>
+      <div class="nav-stat xp"><span class="icon">⚡</span> <span id="duo-xp-nav">8860 XP</span></div>
+      <div class="nav-stat heart"><span class="icon">❤️</span> <span>5</span></div>
+    </div>
+    <div class="nav-actions" aria-label="Quick actions">
+      <a class="cta-btn quick-track" href="#projects-section">Projects</a>
+      <a class="cta-btn quick-track" href="#experience-section">Experience</a>
+      <a class="cta-btn quick-track" href="#contact-section">Contact</a>
+      <a class="cta-btn" href="#" title="Add your resume URL">Resume</a>
+      <a class="cta-btn" href="#" title="Add your GitHub URL">GitHub</a>
+      <a class="cta-btn primary" href="#" title="Add your LinkedIn URL">LinkedIn</a>
+      <button class="cta-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    </div>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT -->
+  <aside class="sidebar-left">
+    <div class="profile-card">
+      <div class="avatar-wrap">
+        <img class="avatar" src="https://api.dicebear.com/9.x/personas/svg?seed=ChaitanyaPaigude&backgroundColor=fca5a5&eyes=variant15,variant16&mouth=variant07" alt="Chaitanya avatar" />
+        <div class="level-badge">LVL 22</div>
+      </div>
+      <div class="profile-name">Chaitanya Paigude</div>
+      <div class="profile-title">Technical Business Analyst · Full Stack Dev</div>
+      <div class="profile-location">📍 Pune, India</div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label"><span>XP to next level</span><span>8860 / 10000</span></div>
+        <div class="xp-bar"><div class="xp-fill"></div></div>
+      </div>
+      <div class="duo-mini">
+        <div class="duo-mini-head">Duolingo Profile</div>
+        <div class="duo-mini-grid">
+          <div class="duo-mini-user">
+            <img class="duo-mini-avatar" id="duo-profile-avatar" src="https://simg-ssl.duolingo.com/avatar/default_2" alt="Duolingo avatar" />
+            <div class="duo-mini-name-wrap">
+              <div class="duo-mini-name" id="duo-profile-name">Chaitanya</div>
+              <a class="duo-mini-handle" id="duo-profile-link" href="https://www.duolingo.com/profile/ChaitanyaPaigude" target="_blank" rel="noopener">@ChaitanyaPaigude</a>
+            </div>
+          </div>
+          <img class="duo-mini-qr" id="duo-profile-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=https%3A%2F%2Fwww.duolingo.com%2Fprofile%2FChaitanyaPaigude" alt="Duolingo profile QR" />
+        </div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <a class="side-link active" href="#about-section"><span class="icon">🏠</span> Home</a>
+      <a class="side-link" href="#experience-section"><span class="icon">🏆</span> Experience</a>
+      <a class="side-link" href="#skills-section"><span class="icon">📊</span> Skills</a>
+      <a class="side-link" href="#projects-section"><span class="icon">💼</span> Projects</a>
+      <a class="side-link" href="#contact-section"><span class="icon">✉️</span> Contact</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="home-section">
+    <!-- Unit 1 -->
+    <div class="unit-banner" id="about-section">
+      <div>
+        <h2>Unit 1 · About Me</h2>
+        <p>Technical Business Analyst + Full Stack Dev building practical digital products</p>
+      </div>
+      <div class="unit-owl">🦉</div>
+    </div>
+
+    <div class="lesson-path">
+
+      <!-- Node 1: Introduction -->
+      <div class="lesson-node" onclick="openModal('intro')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">Introduction</div>
+          <div class="tb-sub">Who is Chaitanya?</div>
+        </div>
+        <div class="node-btn done">👋</div>
+        <div class="node-label">Introduction</div>
+      </div>
+      <div class="connector done-line"></div>
+
+      <!-- Node 2: Education -->
+      <div class="lesson-node" style="margin-left: 80px;" onclick="openModal('education')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">Education</div>
+          <div class="tb-sub">Academic Journey</div>
+        </div>
+        <div class="node-btn done">🎓</div>
+        <div class="node-label">Education</div>
+      </div>
+      <div class="connector done-line" style="margin-left:80px;"></div>
+
+      <!-- Node 3: Internship (active) -->
+      <div class="lesson-node" style="margin-left:0px;" onclick="openModal('internship')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">Internship</div>
+          <div class="tb-sub">FPT Industrial · Pune</div>
+        </div>
+        <span class="start-badge">🌟 FEATURED</span>
+        <div class="node-btn active">💼</div>
+        <div class="node-label">Internship</div>
+      </div>
+      <div class="connector"></div>
+
+    </div>
+
+    <section class="info-card" id="experience-section" aria-labelledby="exp-heading">
+      <h3 id="exp-heading">Experience Highlights · FPT Industrial</h3>
+      <p>Technical Business Analyst / Digital Process Engineer · Pune</p>
+      <ul>
+        <li>Mapped end-to-end teardown workflows and aligned process handoffs across teams.</li>
+        <li>Owned UAT support with structured defect validation and business-ready signoff feedback.</li>
+        <li>Coordinated with Italy and India stakeholders to speed up issue clarification cycles.</li>
+        <li>Supported enterprise warehouse process digitization under production constraints.</li>
+      </ul>
+    </section>
+
+    <!-- Unit 2 -->
+    <div class="unit-banner" id="projects-section" style="background: var(--blue); box-shadow: 0 4px 0 var(--blue-dark); margin-top: 8px;">
+      <div>
+        <h2>Unit 2 · Projects</h2>
+        <p>Explore the things Chaitanya has built</p>
+      </div>
+      <div class="unit-owl">⚡</div>
+    </div>
+
+    <div class="lesson-path" style="margin-top: 16px;">
+      <!-- Node: LetsConnect -->
+      <div class="lesson-node" style="margin-left: -60px;" onclick="openModal('letsconnect')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">LetsConnect</div>
+          <div class="tb-sub">Flask · MongoDB · Azure</div>
+        </div>
+        <div class="node-btn done">🔗</div>
+        <div class="node-label">LetsConnect</div>
+      </div>
+      <div class="connector done-line" style="margin-left:-60px;"></div>
+
+      <!-- Node: SnapVault -->
+      <div class="lesson-node" style="margin-left: 60px;" onclick="openModal('snapvault')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">SnapVault</div>
+          <div class="tb-sub">PWA · Vercel · Supabase</div>
+        </div>
+        <div class="node-btn done">📸</div>
+        <div class="node-label">SnapVault</div>
+      </div>
+      <div class="connector done-line" style="margin-left:60px;"></div>
+
+      <!-- Node: DAM System -->
+      <div class="lesson-node" onclick="openModal('dam')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">DAM System</div>
+          <div class="tb-sub">Laravel · PHP</div>
+        </div>
+        <div class="node-btn done">🗂️</div>
+        <div class="node-label">DAM System</div>
+      </div>
+      <div class="connector done-line"></div>
+
+      <!-- Node: MEERA (active) -->
+      <div class="lesson-node" style="margin-left:-60px;" onclick="openModal('meera')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">MEERA App</div>
+          <div class="tb-sub">Warehouse Teardown Platform</div>
+        </div>
+        <span class="start-badge" style="background:var(--purple);">🔥 ONGOING</span>
+        <div class="node-btn active" style="background:var(--purple);box-shadow:0 5px 0 var(--purple-dark);">🏭</div>
+        <div class="node-label">MEERA App</div>
+      </div>
+      <div class="connector"></div>
+
+      <!-- Node: More Projects (locked) -->
+      <div class="lesson-node" style="margin-left:60px;">
+        <div class="node-btn locked">🔒</div>
+        <div class="node-label">More Projects</div>
+      </div>
+    </div>
+
+    <!-- Unit 3 -->
+    <div class="unit-banner" id="skills-section" style="background: var(--purple); box-shadow: 0 4px 0 var(--purple-dark); margin-top: 24px;">
+      <div>
+        <h2>Unit 3 · Skills & Interests</h2>
+        <p>The tech stack and hobbies</p>
+      </div>
+      <div class="unit-owl">🧠</div>
+    </div>
+
+    <div class="lesson-path" style="margin-top:16px;">
+      <div class="lesson-node" onclick="openModal('techstack')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">Tech Stack</div>
+          <div class="tb-sub">Languages · Frameworks</div>
+        </div>
+        <div class="node-btn done" style="background:var(--purple);box-shadow:0 5px 0 var(--purple-dark);">💻</div>
+        <div class="node-label">Tech Stack</div>
+      </div>
+      <div class="connector done-line" style="background:var(--purple);"></div>
+      <div class="lesson-node" style="margin-left:80px;" onclick="openModal('interests')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">Interests</div>
+          <div class="tb-sub">Beyond the Code</div>
+        </div>
+        <div class="node-btn done" style="background:var(--orange);box-shadow:0 5px 0 #c07000;">🎯</div>
+        <div class="node-label">Interests</div>
+      </div>
+      <div class="connector done-line" style="background:var(--orange);margin-left:80px;"></div>
+      <div class="lesson-node" onclick="openModal('contact')">
+        <div class="tooltip-bubble">
+          <div class="tb-title">Say Hello!</div>
+          <div class="tb-sub">Get in Touch</div>
+        </div>
+        <span class="start-badge" style="background:var(--orange);">✉️ REACH OUT</span>
+        <div class="node-btn active" style="background:var(--orange);box-shadow:0 5px 0 #c07000;">✉️</div>
+        <div class="node-label">Contact</div>
+      </div>
+    </div>
+
+    <section class="info-card" id="contact-section" aria-labelledby="target-heading">
+      <h3 id="target-heading">What I’m Looking For</h3>
+      <p>Open to product-facing and engineering roles where I can combine business thinking with full-stack execution.</p>
+      <div class="target-tags">
+        <span class="modal-tag mt-blue">Target Roles: Technical Business Analyst / Product Analyst / Full Stack Developer</span>
+        <span class="modal-tag mt-green">Preferred Location: Pune · Bengaluru · Hybrid/Remote</span>
+        <span class="modal-tag mt-purple">Availability: 2026 Graduate</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT -->
+  <aside class="sidebar-right">
+    <!-- Streak -->
+    <div class="streak-card">
+      <h3>🔥 Weekly Streak</h3>
+      <div class="streak-days">
+        <div class="streak-day done"><div class="day-label">MON</div><div class="day-circle">🔥</div></div>
+        <div class="streak-day done"><div class="day-label">TUE</div><div class="day-circle">🔥</div></div>
+        <div class="streak-day done"><div class="day-label">WED</div><div class="day-circle">🔥</div></div>
+        <div class="streak-day today"><div class="day-label">THU</div><div class="day-circle">⭐</div></div>
+        <div class="streak-day"><div class="day-label">FRI</div><div class="day-circle"></div></div>
+        <div class="streak-day"><div class="day-label">SAT</div><div class="day-circle"></div></div>
+        <div class="streak-day"><div class="day-label">SUN</div><div class="day-circle"></div></div>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard-card">
+      <h3>🏆 Leaderboard</h3>
+      <div class="lb-row"><span class="lb-rank">1</span><div class="lb-avatar" style="background:#FFD700;">A</div><span class="lb-name">Avishkar</span><span class="lb-xp">9200 XP</span></div>
+      <div class="lb-row me"><span class="lb-rank">2</span><div class="lb-avatar">C</div><span class="lb-name">Chaitanya <span class="me-tag">(you)</span></span><span class="lb-xp" id="duo-xp-board">8860 XP</span></div>
+      <div class="lb-row"><span class="lb-rank">3</span><div class="lb-avatar" style="background:var(--purple);">P</div><span class="lb-name">Prasen</span><span class="lb-xp">8700 XP</span></div>
+      <div class="lb-row"><span class="lb-rank">4</span><div class="lb-avatar" style="background:var(--orange);">P</div><span class="lb-name">Prince</span><span class="lb-xp">8540 XP</span></div>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills-card">
+      <h3>⚡ Skills Unlocked</h3>
+      <span class="skill-pill pill-green">Python</span>
+      <span class="skill-pill pill-blue">Flask</span>
+      <span class="skill-pill pill-purple">Laravel</span>
+      <span class="skill-pill pill-green">React</span>
+      <span class="skill-pill pill-blue">MongoDB</span>
+      <span class="skill-pill pill-orange">MySQL</span>
+      <span class="skill-pill pill-purple">Machine Learning</span>
+      <span class="skill-pill pill-green">Deep Learning</span>
+      <span class="skill-pill pill-blue">Azure</span>
+      <span class="skill-pill pill-orange">Vercel</span>
+      <span class="skill-pill pill-green">Supabase</span>
+      <span class="skill-pill pill-purple">Blockchain</span>
+    </div>
+  </aside>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)" aria-hidden="true">
+  <div class="modal" id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+    <button class="modal-close" onclick="closeModal(true)" aria-label="Close modal">✕</button>
+    <div class="modal-icon" id="modal-icon"></div>
+    <h2 id="modal-title"></h2>
+    <div class="modal-sub" id="modal-sub"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions" style="display:none;">
+      <a id="modal-demo" class="btn-secondary focusable" href="#" target="_blank" rel="noopener">Live Demo</a>
+      <a id="modal-source" class="btn-secondary focusable" href="#" target="_blank" rel="noopener">Source Code</a>
+    </div>
+    <button class="btn-primary" onclick="celebrate()">AWESOME! +10 XP 🎉</button>
+  </div>
+</div>
+
+<!-- Confetti -->
+<div class="confetti-wrap" id="confetti"></div>
+
+<script>
+const modals = {
+  intro: {
+    icon: '👋',
+    title: 'Hey there! I\'m Chaitanya',
+    sub: 'Technical Business Analyst · Final Year CE Student · Builder',
+    body: `I'm a 22-year-old Computer Engineering student at <strong>Siddhant College of Engineering (SPPU)</strong>, graduating in 2026 with a CGPA of <strong>8.86</strong> and targeting 9.00. I love solving real-world problems with technology, leading teams, and building cool stuff. Currently interning at <strong>FPT Industrial India, Pune</strong>.`
+  },
+  education: {
+    icon: '🎓',
+    title: 'Academic Journey',
+    sub: 'Siddhant College of Engineering · SPPU',
+    body: `<strong>B.E. Computer Engineering</strong> — graduating 2026<br><br>
+    📈 SGPA Trajectory:<br>
+    <span class="modal-tag mt-blue">Sem 1: 7.55</span>
+    <span class="modal-tag mt-blue">Sem 2: 7.48</span>
+    <span class="modal-tag mt-green">Sem 3: 9.13</span>
+    <span class="modal-tag mt-green">Sem 4: 9.11</span>
+    <span class="modal-tag mt-green">Sem 5: 9.43</span>
+    <span class="modal-tag mt-green">Sem 6: 9.57</span>
+    <span class="modal-tag mt-green">Sem 7: 9.75</span><br><br>
+    🎯 Current CGPA: <strong>8.86</strong> · Target Final: <strong>9.00</strong><br>
+    📚 Key subjects: Deep Learning, SDN, BI & Data Warehousing, Parallel Computing`
+  },
+  internship: {
+    icon: '💼',
+    title: 'Internship @ FPT Industrial',
+    sub: 'Technical Business Analyst · Digital Process Engineer',
+    body: `Working at <strong>FPT Industrial India Pvt Ltd</strong> (Chakan, Pune) as a <strong>Technical Business Analyst / Digital Process Engineer</strong>.<br><br>
+    🏭 Project: <strong>MEERA Warehouse Teardown Application</strong><br><br>
+    Responsibilities:
+    <ul style="margin-left:16px;margin-top:8px;line-height:2;">
+      <li>Workflow documentation & process mapping</li>
+      <li>Data validation & UAT/testing</li>
+      <li>Global collaboration with <strong>FPT Italy</strong></li>
+    </ul>
+    🌍 Potential future opportunities in Italy!`
+  },
+  letsconnect: {
+    icon: '🔗',
+    title: 'LetsConnect',
+    sub: 'Student Networking Platform',
+    body: `A full-stack <strong>student networking platform</strong> built with Flask + MongoDB.<br><br>
+    <span class="modal-tag mt-green">Flask</span>
+    <span class="modal-tag mt-blue">MongoDB</span>
+    <span class="modal-tag mt-purple">Real-time Chat</span>
+    <span class="modal-tag mt-green">Azure Deployed</span><br><br>
+    Features real-time chat, student profiles, and is deployed on <strong>Microsoft Azure</strong>.<br><br>
+    <strong>Impact:</strong>
+    <ul style="margin-left:16px;margin-top:8px;line-height:2;">
+      <li>Enabled profile-based discovery and real-time chat in one platform.</li>
+      <li>Shipped full-stack flow from auth to messaging and deployment.</li>
+    </ul>
+    🚀 Status: Deployed & Running`,
+    demo: '#',
+    source: '#'
+  },
+  snapvault: {
+    icon: '📸',
+    title: 'SnapVault',
+    sub: 'PWA for Personal Media Capture & Cloud Storage',
+    body: `A <strong>Progressive Web App</strong> for personal media capture and cloud storage with a secure serverless config approach.<br><br>
+    <span class="modal-tag mt-green">PWA</span>
+    <span class="modal-tag mt-blue">Vercel</span>
+    <span class="modal-tag mt-purple">Supabase</span>
+    <span class="modal-tag mt-green">Google Drive API</span>
+    <span class="modal-tag mt-blue">OneDrive</span><br><br>
+    🔐 Credentials secured via serverless functions<br>
+    🌐 Hosted on <strong>chaitanyapaigude.tech</strong> via Cloudflare<br><br>
+    <strong>Impact:</strong>
+    <ul style="margin-left:16px;margin-top:8px;line-height:2;">
+      <li>Supports media backup with PWA access across devices.</li>
+      <li>Integrates <strong>2 cloud storage providers</strong> (Google Drive and OneDrive).</li>
+    </ul>`,
+    demo: '#',
+    source: '#'
+  },
+  dam: {
+    icon: '🗂️',
+    title: 'Digital Asset Management System',
+    sub: 'Laravel · PHP',
+    body: `A comprehensive <strong>Digital Asset Management (DAM)</strong> system built in Laravel/PHP.<br><br>
+    <span class="modal-tag mt-purple">Laravel</span>
+    <span class="modal-tag mt-blue">PHP</span>
+    <span class="modal-tag mt-green">MySQL</span><br><br>
+    Designed to organize, store, retrieve, and share digital assets efficiently.<br><br>
+    <strong>Impact:</strong>
+    <ul style="margin-left:16px;margin-top:8px;line-height:2;">
+      <li>Covers asset lifecycle stages from ingestion to distribution.</li>
+      <li>Improved discoverability and retrieval flow for managed assets.</li>
+    </ul>`,
+    demo: '#',
+    source: '#'
+  },
+  meera: {
+    icon: '🏭',
+    title: 'MEERA Warehouse Teardown App',
+    sub: 'FPT Industrial · Ongoing',
+    body: `The <strong>MEERA</strong> application is an enterprise-grade warehouse teardown management system developed at FPT Industrial.<br><br>
+    Involves:
+    <ul style="margin-left:16px;margin-top:8px;line-height:2;">
+      <li>End-to-end teardown workflow management</li>
+      <li>Data validation pipelines</li>
+      <li>UAT coordination with global teams</li>
+      <li>Italy-India cross-functional collaboration</li>
+    </ul>
+    <strong>Impact:</strong>
+    <ul style="margin-left:16px;margin-top:8px;line-height:2;">
+      <li>Connected teams across <strong>2 regions</strong> for faster validation cycles.</li>
+      <li>Standardized teardown documentation for enterprise use.</li>
+    </ul>
+    🔒 NDA — details limited`,
+    demo: null,
+    source: null
+  },
+  techstack: {
+    icon: '💻',
+    title: 'Tech Stack',
+    sub: 'Languages · Frameworks · Tools',
+    body: `<strong>Languages:</strong><br>
+    <span class="modal-tag mt-green">Python</span><span class="modal-tag mt-blue">PHP</span><span class="modal-tag mt-purple">JavaScript</span><span class="modal-tag mt-green">SQL</span><span class="modal-tag mt-blue">Solidity</span><span class="modal-tag mt-purple">German (A2)</span><br><br>
+    <strong>Frameworks / Libraries:</strong><br>
+    <span class="modal-tag mt-green">Flask</span><span class="modal-tag mt-blue">Laravel</span><span class="modal-tag mt-purple">Django</span><span class="modal-tag mt-green">TensorFlow</span><span class="modal-tag mt-blue">Kivy</span><br><br>
+    <strong>Cloud & DevOps:</strong><br>
+    <span class="modal-tag mt-green">Azure</span><span class="modal-tag mt-blue">Vercel</span><span class="modal-tag mt-purple">Oracle Cloud Free Tier</span><span class="modal-tag mt-green">Cloudflare</span><span class="modal-tag mt-blue">Nginx</span><br><br>
+    <strong>AI/ML:</strong><br>
+    <span class="modal-tag mt-purple">CNN · RNN · ANN</span><span class="modal-tag mt-green">OpenCV</span><span class="modal-tag mt-blue">Scikit-learn</span>`
+  },
+  interests: {
+    icon: '🎯',
+    title: 'Beyond the Code',
+    sub: 'Hobbies · Interests · Vibes',
+    body: `📺 <strong>TV Shows:</strong> The Big Bang Theory, Breaking Bad, Silicon Valley, Suits, Modern Family, Young Sheldon<br><br>
+    🎵 <strong>Music:</strong> Anuv Jain<br><br>
+    📷 <strong>Photography:</strong> Canon EOS R100 + two Insta360 cameras<br><br>
+    🚗 <strong>Rides in:</strong> Mahindra Bolero Camper Gold ZX<br><br>
+    🌍 <strong>Languages:</strong> English, Hindi, Marathi, German (A2)<br><br>
+    🧠 Enjoys leading teams, sharing resources, and building community-focused tech`
+  },
+  contact: {
+    icon: '✉️',
+    title: 'Say Hello!',
+    sub: 'Let\'s build something great together',
+    body: `I'm open to opportunities, collaborations, and interesting conversations!<br><br>
+    🌐 <strong>Website:</strong> chaitanyapaigude.tech<br>
+    📍 <strong>Location:</strong> Pune, India<br>
+    🎓 <strong>Graduating:</strong> 2026<br>
+    💼 <strong>Open to:</strong> Product Management roles, Global Tech opportunities, Full Stack projects<br><br>
+    <em style="color:var(--text-light);">Find me on GitHub · LinkedIn · or just email!</em>`
+  }
+};
+
+function openModal(key) {
+  const m = modals[key];
+  if (!m) return;
+  document.getElementById('modal-icon').textContent = m.icon;
+  document.getElementById('modal-title').textContent = m.title;
+  document.getElementById('modal-sub').textContent = m.sub;
+  document.getElementById('modal-body').innerHTML = m.body;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('modal-overlay').setAttribute('aria-hidden', 'false');
+
+  const actions = document.getElementById('modal-actions');
+  const demo = document.getElementById('modal-demo');
+  const source = document.getElementById('modal-source');
+  const hasActions = !!(m.demo || m.source);
+  actions.style.display = hasActions ? 'grid' : 'none';
+  demo.style.display = m.demo ? 'inline-flex' : 'none';
+  source.style.display = m.source ? 'inline-flex' : 'none';
+  if (m.demo) demo.href = m.demo;
+  if (m.source) source.href = m.source;
+
+  document.querySelector('.btn-primary').focus();
+}
+
+function closeModal(force) {
+  if (force === true || (force && force.target === document.getElementById('modal-overlay'))) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.getElementById('modal-overlay').setAttribute('aria-hidden', 'true');
+  }
+}
+
+function celebrate() {
+  closeModal(true);
+  const wrap = document.getElementById('confetti');
+  wrap.innerHTML = '';
+  wrap.classList.add('show');
+  const colors = ['#58CC02','#1CB0F6','#CE82FF','#FFC800','#FF4B4B','#FF9600'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDelay = Math.random() * 0.8 + 's';
+    p.style.animationDuration = (1.2 + Math.random() * 0.8) + 's';
+    p.style.transform = 'rotate(' + Math.random() * 180 + 'deg)';
+    wrap.appendChild(p);
+  }
+  setTimeout(() => { wrap.classList.remove('show'); wrap.innerHTML = ''; }, 2500);
+}
+
+document.addEventListener('keydown', (event) => {
+  const overlay = document.getElementById('modal-overlay');
+  if (event.key === 'Escape' && overlay.classList.contains('open')) {
+    closeModal(true);
+  }
+});
+
+document.querySelectorAll('.lesson-node[onclick]').forEach((node) => {
+  node.setAttribute('tabindex', '0');
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-label', node.querySelector('.node-label')?.textContent || 'Open section');
+  node.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      node.click();
+    }
+  });
+});
+
+const sideLinks = Array.from(document.querySelectorAll('.side-nav .side-link[href^="#"]'));
+const quickLinks = Array.from(document.querySelectorAll('.nav-actions .quick-track[href^="#"]'));
+
+function setActiveSideLink(sectionId) {
+  sideLinks.forEach((link) => {
+    const isActive = link.getAttribute('href') === `#${sectionId}`;
+    link.classList.toggle('active', isActive);
+    link.setAttribute('aria-current', isActive ? 'page' : 'false');
+  });
+}
+
+function setActiveQuickLink(sectionId) {
+  quickLinks.forEach((link) => {
+    const isActive = link.getAttribute('href') === `#${sectionId}`;
+    link.classList.toggle('section-active', isActive);
+    link.setAttribute('aria-current', isActive ? 'page' : 'false');
+  });
+}
+
+function updateActiveByScroll() {
+  const sectionLinks = [...sideLinks, ...quickLinks].filter((link, index, arr) => {
+    return arr.findIndex((item) => item.getAttribute('href') === link.getAttribute('href')) === index;
+  });
+
+  const sections = sectionLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  let currentSectionId = sections[0].id;
+  const scrollPosition = window.scrollY + 130;
+
+  sections.forEach((section) => {
+    if (section.offsetTop <= scrollPosition) {
+      currentSectionId = section.id;
+    }
+  });
+
+  setActiveSideLink(currentSectionId);
+  setActiveQuickLink(currentSectionId);
+}
+
+sideLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    const targetId = link.getAttribute('href').replace('#', '');
+    setActiveSideLink(targetId);
+    setActiveQuickLink(targetId);
+  });
+});
+
+quickLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    const targetId = link.getAttribute('href').replace('#', '');
+    setActiveSideLink(targetId);
+    setActiveQuickLink(targetId);
+  });
+});
+
+window.addEventListener('scroll', updateActiveByScroll, { passive: true });
+window.addEventListener('load', updateActiveByScroll);
+
+const root = document.documentElement;
+const themeToggle = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  root.setAttribute('data-theme', 'dark');
+}
+
+function syncThemeButton() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  themeToggle.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+themeToggle.addEventListener('click', () => {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    root.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'light');
+  } else {
+    root.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+  }
+  syncThemeButton();
+});
+
+syncThemeButton();
+
+function updatePortfolioStats({ streak, xp }) {
+  if (typeof streak === 'number') {
+    const streakText = `${streak} day streak`;
+    const streakNode = document.getElementById('duo-streak-nav');
+    if (streakNode) streakNode.textContent = streakText;
+  }
+
+  if (typeof xp === 'number') {
+    const xpText = `${xp} XP`;
+    const navXpNode = document.getElementById('duo-xp-nav');
+    const boardXpNode = document.getElementById('duo-xp-board');
+    if (navXpNode) navXpNode.textContent = xpText;
+    if (boardXpNode) boardXpNode.textContent = xpText;
+  }
+}
+
+window.updatePortfolioStats = updatePortfolioStats;
+
+const duoProfileAvatar = document.getElementById('duo-profile-avatar');
+const duoProfileName = document.getElementById('duo-profile-name');
+const duoProfileLink = document.getElementById('duo-profile-link');
+const duoProfileQr = document.getElementById('duo-profile-qr');
+const DUO_USERNAME = 'ChaitanyaPaigude';
+
+function getDuolingoXp(user) {
+  if (typeof user.totalXp === 'number') return user.totalXp;
+  if (typeof user.xp === 'number') return user.xp;
+  if (Array.isArray(user.courses)) {
+    return user.courses.reduce((total, course) => total + (course?.xp || 0), 0);
+  }
+  return 0;
+}
+
+function todayKey() {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function safeDuolingoImageUrl(url) {
+  if (!url) return 'https://simg-ssl.duolingo.com/avatar/default_2';
+  if (url.startsWith('//')) return `https:${url}`;
+  if (url.startsWith('http://')) return url.replace('http://', 'https://');
+  return url;
+}
+
+function applyDuolingoProfile({ username, displayName, avatarUrl }) {
+  const cleanUsername = username || DUO_USERNAME;
+  const profileUrl = `https://www.duolingo.com/profile/${cleanUsername}`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent(profileUrl)}`;
+
+  duoProfileName.textContent = displayName || 'Chaitanya';
+  duoProfileLink.href = profileUrl;
+  duoProfileLink.textContent = `@${cleanUsername}`;
+  duoProfileQr.src = qrUrl;
+  duoProfileAvatar.src = safeDuolingoImageUrl(avatarUrl);
+}
+
+async function syncDuolingoStats(options = {}) {
+  const { force = false, auto = false } = options;
+  const username = DUO_USERNAME;
+
+  const lastSyncDate = localStorage.getItem('duoLastSyncDate');
+  const lastStatsRaw = localStorage.getItem('duoLastStats');
+  const isAlreadySyncedToday = lastSyncDate === todayKey();
+
+  if (auto && !force && isAlreadySyncedToday && lastStatsRaw) {
+    try {
+      const cached = JSON.parse(lastStatsRaw);
+      updatePortfolioStats({ streak: cached.streak, xp: cached.xp });
+      applyDuolingoProfile({
+        username: cached.username,
+        displayName: cached.displayName,
+        avatarUrl: cached.avatarUrl
+      });
+      return;
+    } catch (_error) {
+    }
+  }
+
+  try {
+    const endpoint = `https://www.duolingo.com/2017-06-30/users?username=${encodeURIComponent(username)}`;
+    const response = await fetch(endpoint);
+
+    if (!response.ok) {
+      throw new Error(`Duolingo request failed (${response.status})`);
+    }
+
+    const data = await response.json();
+    const user = data?.users?.[0];
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    const streak = user.streak ?? user.streakData?.currentStreak ?? 0;
+    const xp = getDuolingoXp(user);
+    const resolvedUsername = user.username || username;
+    const displayName = user.name || 'Chaitanya';
+    const avatarUrl = user.picture;
+
+    updatePortfolioStats({ streak, xp });
+    applyDuolingoProfile({ username: resolvedUsername, displayName, avatarUrl });
+
+    localStorage.setItem('duoUsername', resolvedUsername);
+    localStorage.setItem('duoLastSyncDate', todayKey());
+    localStorage.setItem('duoLastStats', JSON.stringify({
+      username: resolvedUsername,
+      displayName,
+      avatarUrl: safeDuolingoImageUrl(avatarUrl),
+      streak,
+      xp
+    }));
+  } catch (error) {
+    console.warn('Duolingo sync failed:', error);
+  }
+}
+
+syncDuolingoStats({ auto: true });
+</script>
+</body>
+</html>
